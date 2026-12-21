@@ -58,7 +58,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .c{position:relative;aspect-ratio:1;border-radius:18%;background:var(--hole);box-shadow:inset 0 .12em .2em #0003;font-size:calc(var(--bw)/22)}
 .f,.g,.hl,.pop,.mini i{--bev:inset 0 0 0 1px color-mix(in srgb,var(--c),#000 22%),inset 0 -.16em 0 color-mix(in srgb,var(--c),#000 24%),inset 0 .1em 0 color-mix(in srgb,var(--c),#fff 45%);background:linear-gradient(color-mix(in srgb,var(--c),#fff 12%),var(--c) 55%,color-mix(in srgb,var(--c),#000 6%));box-shadow:var(--bev)}
 .f::before,.g::before,.hl::before,.pop::before,.mini i::before{content:'';position:absolute;left:17%;right:17%;top:11%;height:15%;border-radius:99px;background:#fff;opacity:.4}
-.jw::after{content:'';position:absolute;inset:13%;border-radius:50%;background:var(--gem) center/70% no-repeat,#fffffff0;box-shadow:0 .06em .14em #0004}
+.jw::after{content:'';position:absolute;inset:5%;border-radius:50%;background:var(--gem) center/80% no-repeat,#fffffff0;box-shadow:0 .06em .14em #0004}
 .g{opacity:.45}
 .hl{filter:brightness(1.15)}
 .gx{background:#ff503c66}
@@ -128,8 +128,9 @@ const N=8,KEY='block-puzzle:v1';
 const PAL=['#e5452f','#2f6fd6','#f4bd1f','#3aa15f','#8d52c4','#16a3b3','#f07a2a','#9c8b7d']; // last one: stage starting blocks
 const GEM=['다이아','루비','별'];
 const BASES=['1','11','111','1111','11111','11/11','111/111/111','111/111','10/11','100/111','100/100/111','111/010','011/110'];
-const ALL=[...BASES.keys()],EASY=[0,1,2,3,5,8,9,11],HARD=[...ALL,4,6,7,10,12];
-// tuned by simulating a greedy player: stages 1–5 ~100%, 6–12 ~80→40%, 13+ ~15% clear rate
+// HARD doubles the big pieces except the 3x3 square (index 6), which crowded late stages
+const ALL=[...BASES.keys()],EASY=[0,1,2,3,5,8,9,11],HARD=[...ALL,4,7,10,12];
+// tuned by simulating a greedy player: stages 1–5 ~100%, 6–12 ~80→40%, 13+ ~25% clear rate
 const stage=n=>({pool:n<=5?EASY:n<=12?ALL:HARD,types:n<=2?1:n<=6?2:3,count:Math.min(4+Math.floor(n*.4),9),pre:n<2?0:Math.min(2+Math.floor(n*.5),12)});
 const $=id=>document.getElementById(id);
 const board=$('board'),tray=$('tray'),fl=$('fl'),ts=$('toast'),over=$('over');
