@@ -130,7 +130,7 @@ const GEM=['다이아','루비','별'];
 const BASES=['1','11','111','1111','11111','11/11','111/111/111','111/111','10/11','100/111','100/100/111','111/010','011/110'];
 // HARD doubles the big pieces except the 3x3 square (index 6), which crowded late stages
 const ALL=[...BASES.keys()],EASY=[0,1,2,3,5,8,9,11],HARD=[...ALL,4,7,10,12];
-// tuned by simulating a greedy player: stages 1–5 ~100%, 6–12 ~80→40%, 13+ ~25% clear rate
+// tuned by simulating a greedy player (85% of new pieces carry a gem): stages 1–5 ~100%, 6–12 ~90→55%, 13+ ~38% clear rate
 const stage=n=>({pool:n<=5?EASY:n<=12?ALL:HARD,types:n<=2?1:n<=6?2:3,count:Math.min(4+Math.floor(n*.4),9),pre:n<2?0:Math.min(2+Math.floor(n*.5),12)});
 const $=id=>document.getElementById(id);
 const board=$('board'),tray=$('tray'),fl=$('fl'),ts=$('toast'),over=$('over');
@@ -143,7 +143,7 @@ const rand=n=>Math.random()*n|0;
 const left=()=>Object.keys(S.need).filter(t=>S.need[t]>0).map(Number);
 const newPiece=()=>{
   const P=S.mode==='st'?stage(S.st).pool:ALL,v=SHAPES[P[rand(P.length)]],cells=v[rand(v.length)],p={cells,color:1+rand(7)},l=left();
-  if(l.length&&Math.random()<.6){p.j=cells.map(()=>0);p.j[rand(cells.length)]=l[rand(l.length)]}
+  if(l.length&&Math.random()<.85){p.j=cells.map(()=>0);p.j[rand(cells.length)]=l[rand(l.length)]}
   return p;
 };
 const dims=p=>({h:1+Math.max(...p.cells.map(x=>x[0])),w:1+Math.max(...p.cells.map(x=>x[1]))});
