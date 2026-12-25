@@ -130,8 +130,8 @@ const GEM=['다이아','루비','별'];
 const BASES=['1','11','111','1111','11111','11/11','111/111/111','111/111','10/11','100/111','100/100/111','111/010','011/110'];
 // HARD doubles the big pieces except the 3x3 square (index 6), which crowded late stages
 const ALL=[...BASES.keys()],EASY=[0,1,2,3,5,8,9,11],HARD=[...ALL,4,7,10,12];
-// tuned by simulating a greedy player (85% of new pieces carry a gem): stages 1–5 ~100%, 6–12 ~90→55%, 13+ ~38% clear rate
-const stage=n=>({pool:n<=5?EASY:n<=12?ALL:HARD,types:n<=2?1:n<=6?2:3,count:Math.min(4+Math.floor(n*.4),9),pre:n<2?0:Math.min(2+Math.floor(n*.5),12)});
+// tuned by simulation: a player who looks one move ahead clears 6–12 ~90→70% and 13+ ~60%; one who plans all three pieces, nearly always
+const stage=n=>({pool:n<=5?EASY:n<=12?ALL:HARD,types:n<=2?1:n<=6?2:3,count:Math.min(4+Math.floor(n*.4),9),pre:n<2?0:Math.min(2+Math.floor(n*.5),8)});
 const $=id=>document.getElementById(id);
 const board=$('board'),tray=$('tray'),fl=$('fl'),ts=$('toast'),over=$('over');
 
@@ -141,8 +141,8 @@ const variants=cs=>{const m=new Map();for(let f=0;f<2;f++){for(let k=0;k<4;k++){
 const SHAPES=BASES.map(s=>variants(parse(s)));
 const rand=n=>Math.random()*n|0;
 const left=()=>Object.keys(S.need).filter(t=>S.need[t]>0).map(Number);
-const newPiece=()=>{
-  const P=S.mode==='st'?stage(S.st).pool:ALL,v=SHAPES[P[rand(P.length)]],cells=v[rand(v.length)],p={cells,color:1+rand(7)},l=left();
+const newPiece=(P=S.mode==='st'?stage(S.st).pool:ALL)=>{
+  const v=SHAPES[P[rand(P.length)]],cells=v[rand(v.length)],p={cells,color:1+rand(7)},l=left();
   if(l.length&&Math.random()<.85){p.j=cells.map(()=>0);p.j[rand(cells.length)]=l[rand(l.length)]}
   return p;
 };
@@ -150,12 +150,21 @@ const dims=p=>({h:1+Math.max(...p.cells.map(x=>x[0])),w:1+Math.max(...p.cells.ma
 const fits=(g,p,r,c)=>p.cells.every(([a,b])=>{const R=r+a,C=c+b;return R>=0&&R<N&&C>=0&&C<N&&!g[R*N+C]});
 const anyFit=(g,p)=>{for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(fits(g,p,r,c))return true;return false};
 const put=(g,p,r,c)=>{const n=g.slice();p.cells.forEach(([a,b])=>n[(r+a)*N+c+b]=p.color);return n};
-const lines=g=>{const k=new Set();let L=0;for(let i=0;i<N;i++){const row=[...Array(N)].map((_,j)=>i*N+j),col=[...Array(N)].map((_,j)=>j*N+i);for(const l of[row,col])if(l.every(x=>g[x])){L++;l.forEach(x=>k.add(x))}}return{L,k}};
+const ROWS=[...Array(N)].flatMap((_,i)=>[[...Array(N)].map((_,j)=>i*N+j),[...Array(N)].map((_,j)=>j*N+i)]);
+const lines=g=>{const k=new Set();let L=0;for(const l of ROWS)if(l.every(x=>g[x])){L++;l.forEach(x=>k.add(x))}return{L,k}};
+// can every piece be placed in some order, counting the lines cleared on the way?
+const solvable=(g,ps)=>ps.length===1?anyFit(g,ps[0]):ps.some((p,i)=>{
+  const rest=ps.filter((_,x)=>x!==i);
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(fits(g,p,r,c)){const n=put(g,p,r,c);lines(n).k.forEach(x=>n[x]=0);if(solvable(n,rest))return true}
+  return false;
+});
 
 // self-check of the rules engine
 console.assert(SHAPES.map(v=>v.length).join()==='1,2,2,2,2,1,1,2,4,8,4,4,4','shape variants');
 {const g=Array(64).fill(0);for(let j=0;j<8;j++)g[j]=g[j*8]=1;const t=lines(g);console.assert(t.L===2&&t.k.size===15,'row+col clear')}
 console.assert(JSON.stringify([1,13].map(n=>{const s=stage(n);return[s.types,s.count,s.pre]}))==='[[1,4,0],[3,9,8]]','stage table');
+// only the diagonal is empty: a 2-long piece fits only after a single cell has cleared a line
+{const g=[...Array(64)].map((_,k)=>+(k%9>0)),p=i=>({cells:SHAPES[i][0],color:1});console.assert(solvable(g,[p(1),p(1),p(0)])&&!solvable(g,[p(1),p(1),p(1)]),'solvable deal')}
 
 let S,best=0,top=0,mute=false,sel=null,cur={r:0,c:0},drag=null,dragEnd=0,arm=0,armK='',pend={1:0,2:0,3:0};
 
@@ -175,7 +184,8 @@ const SFX={
 const sfx=(k,n=0)=>{if(mute||!ac)return;try{SFX[k](Math.min(n,6))}catch{}};
 const cells=[...Array(N*N)].map((_,k)=>{const d=document.createElement('div');d.className='c';d.dataset.k=k;board.append(d);return d});
 
-const deal=()=>{let t;for(let i=0;i<30;i++){t=[newPiece(),newPiece(),newPiece()];if(t.some(p=>anyFit(S.g,p)))break}S.tray=t};
+// stages only deal pieces that can all be placed, so a loss is never just bad luck; after 15 misses try small pieces
+const deal=()=>{let t;for(let i=0;i<30;i++){const st=S.mode==='st',P=st&&i>14?EASY:undefined;t=[newPiece(P),newPiece(P),newPiece(P)];if(st?solvable(S.g,t):t.some(p=>anyFit(S.g,p)))break}S.tray=t};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({S,best,top,mute}))}catch{}};
 const toast=t=>{ts.textContent=t;ts.classList.remove('on');void ts.offsetWidth;ts.classList.add('on')};
 const newGame=(mode=S?.mode??'st',st=S?.st??top+1)=>{
