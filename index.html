@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>블록 퍼즐</title>
-<meta name="claude:search" content="An original 8×8 block puzzle game. Drag painted wooden blocks from a tray of three onto the board; filling a whole row or column clears it. Stage mode gives each stage a mission to collect gems (diamonds, rubies, stars) by clearing lines that hold gem blocks, getting harder stage by stage, and collected gems fly up to the mission counter; endless mode plays for a high score with combos. Synthesized sound effects with a mute button; it can be installed as a desktop app or added to a phone's home screen as an offline web app (PWA). Clean glossy candy-coloured blocks on a dark wooden board over a clay-orange background. A block-placement puzzle in the same genre as 1010! and Block Blast's adventure mode.">
+<meta name="claude:search" content="An original 8×8 block puzzle game. Drag painted wooden blocks from a tray of three onto the board; filling a whole row or column clears it. Stage mode gives each stage a mission to collect gems (diamonds, rubies, stars) by clearing lines that hold gem blocks, getting harder stage by stage; later stages start from pictures made of stones with gems frozen in ice that take two clears, every tenth stage is a special one, and collected gems fly up to the mission counter; endless mode plays for a high score with combos. Synthesized sound effects with a mute button; it can be installed as a desktop app or added to a phone's home screen as an offline web app (PWA). Clean glossy candy-coloured blocks on a dark wooden board over a clay-orange background. A block-placement puzzle in the same genre as 1010! and Block Blast's adventure mode.">
 <meta name="theme-color" content="#e0673b" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1f120c" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
@@ -30,14 +30,14 @@ main{display:flex;flex-direction:column;align-items:center;gap:8px;padding:max(1
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 header{width:var(--bw);display:flex;align-items:center;gap:8px}
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
-.hb{min-width:44px;height:44px;padding:0 10px;border:0;border-radius:12px;background:var(--frame);color:#2a1209;display:grid;place-items:center;box-shadow:0 3px 0 var(--frame2);font:17px Jua,sans-serif}
+.hb{min-width:44px;height:44px;padding:0 10px;border:0;border-radius:12px;background:var(--frame);display:grid;place-items:center;box-shadow:0 3px 0 var(--frame2);font:17px Jua,sans-serif}
 .hb:active{transform:translateY(2px);box-shadow:0 1px 0 var(--frame2)}
 .hb[hidden]{display:none}
 #snd[aria-pressed=true] .off,#snd[aria-pressed=false] .on{display:none}
 .fly{position:fixed;z-index:20;pointer-events:none}
 #mode{flex:1;max-width:240px;margin-inline-end:auto;display:flex;border-radius:12px;background:#0000001f}
 #mode button{flex:1;min-height:44px;border:0;border-radius:12px;font:18px Jua,sans-serif;background:none}
-#mode [aria-pressed=true]{background:var(--frame);color:#2a1209;box-shadow:0 3px 0 var(--frame2)}
+#mode [aria-pressed=true]{background:var(--frame);box-shadow:0 3px 0 var(--frame2)}
 .goal{width:var(--bw);display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;min-height:48px}
 .goal[hidden]{display:none}
 #score{font:44px/1 Jua,sans-serif;flex:1}
@@ -59,6 +59,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .f,.g,.hl,.pop,.mini i{--bev:inset 0 0 0 1px color-mix(in srgb,var(--c),#000 22%),inset 0 -.16em 0 color-mix(in srgb,var(--c),#000 24%),inset 0 .1em 0 color-mix(in srgb,var(--c),#fff 45%);background:linear-gradient(color-mix(in srgb,var(--c),#fff 12%),var(--c) 55%,color-mix(in srgb,var(--c),#000 6%));box-shadow:var(--bev)}
 .f::before,.g::before,.hl::before,.pop::before,.mini i::before{content:'';position:absolute;left:17%;right:17%;top:11%;height:15%;border-radius:99px;background:#fff;opacity:.4}
 .jw::after{content:'';position:absolute;inset:5%;border-radius:50%;background:var(--gem) center/80% no-repeat,#fffffff0;box-shadow:0 .06em .14em #0004}
+.ice::after{inset:4%;border-radius:20%;background:linear-gradient(120deg,#fff0 0 22%,#ffffffb3 22% 32%,#fff0 32% 40%,#ffffff80 40% 44%,#fff0 44%),var(--gem) center/76% no-repeat,#d3f0fd;box-shadow:inset 0 0 0 2px #fff,inset 0 0 .5em #5fb8e6}
 .g{opacity:.45}
 .hl{filter:brightness(1.15)}
 .gx{background:#ff503c66}
@@ -75,7 +76,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 #fl{position:fixed;left:0;top:0;z-index:10;pointer-events:none}
 #fl .mini i{box-shadow:var(--bev),0 10px 16px #0005}
 :focus-visible{outline:3px solid #fffbe8;outline-offset:3px}
-#toast{position:absolute;left:50%;top:45%;font:clamp(22px,6vw,32px) Jua,sans-serif;color:#fff;text-shadow:0 3px 0 #0006;white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-50%,-50%)}
+#toast{position:absolute;left:50%;top:45%;font:clamp(22px,6vw,32px) Jua,sans-serif;color:#fff;text-shadow:0 3px 0 #0006;white-space:pre;text-align:center;line-height:1.25;padding:.35em .8em;border-radius:16px;background:#1e0c05d6;pointer-events:none;opacity:0;transform:translate(-50%,-50%)}
 #toast.on{animation:tst 1.4s ease-out}
 @keyframes tst{0%{opacity:0;transform:translate(-50%,-30%) scale(.8)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}75%{opacity:1;transform:translate(-50%,-55%)}100%{opacity:0;transform:translate(-50%,-80%)}}
 #over{position:absolute;inset:0;border-radius:13px;background:#1e0c05d6;color:#fff;display:grid;place-content:center;justify-items:center;gap:6px;text-align:center;animation:fade .4s .45s both}
@@ -119,19 +120,27 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
     <div id="toast" aria-live="polite"></div>
   </div>
   <div id="tray" aria-label="놓을 블록"></div>
-  <p class="help" id="help">블록을 끌어 보드에 놓으세요. 가로나 세로 한 줄을 채우면 사라집니다. 스테이지에서는 보석이 든 줄을 지워 미션의 보석을 다 모으면 클리어. 키보드: 1–3으로 고르고 방향키로 옮긴 뒤 Enter.</p>
+  <p class="help" id="help">블록을 끌어 보드에 놓으세요. 가로나 세로 한 줄을 채우면 사라집니다. 스테이지에서는 보석이 든 줄을 지워 미션의 보석을 다 모으면 클리어. 얼음에 든 보석은 두 번 지워야 얻습니다. 키보드: 1–3으로 고르고 방향키로 옮긴 뒤 Enter.</p>
 </main>
 <div id="fl" hidden></div>
 <script>
 {
 const N=8,KEY='block-puzzle:v1';
-const PAL=['#e5452f','#2f6fd6','#f4bd1f','#3aa15f','#8d52c4','#16a3b3','#f07a2a','#9c8b7d']; // last one: stage starting blocks
+const PAL=['#e5452f','#2f6fd6','#f4bd1f','#3aa15f','#8d52c4','#16a3b3','#f07a2a','#9c8b7d','#a4dbf5']; // last two: stage stones (8) and iced stones (9)
 const GEM=['다이아','루비','별'];
 const BASES=['1','11','111','1111','11111','11/11','111/111/111','111/111','10/11','100/111','100/100/111','111/010','011/110'];
 // HARD doubles the big pieces except the 3x3 square (index 6), which crowded late stages
 const ALL=[...BASES.keys()],EASY=[0,1,2,3,5,8,9,11],HARD=[...ALL,4,7,10,12];
-// tuned by simulation: a player who looks one move ahead clears 6–12 ~90→70% and 13+ ~60%; one who plans all three pieces, nearly always
-const stage=n=>({pool:n<=5?EASY:n<=12?ALL:HARD,types:n<=2?1:n<=6?2:3,count:Math.min(4+Math.floor(n*.4),9),pre:n<2?0:Math.min(2+Math.floor(n*.5),8)});
+// tuned by simulation: a player who looks one move ahead clears 6–12 ~90→70%, 13+ ~60% falling to ~50% as ice builds up to stage 32,
+// special stages ~60%; one who plans all three pieces, nearly always
+// 13+ and every 10th stage (special: one gem type, everything iced) start from a picture: heart, plus, jewel, sailboat, mushroom, crown, arrow
+// (keep them clumped: spread-out ones such as an X or a hollow diamond dropped the one-move clear rate to 25–40%)
+const PICS=['01010/11111/01110/00100','00100/00100/11111/00100/00100','01110/11111/01110/00100','00100/00110/11111/01110','01110/11111/00100/00100','10101/11111','00100/01110/11111/00100/00100'];
+const stage=n=>{
+  const sp=n%10===0,late=n>12,count=Math.min(4+Math.floor(n*.4),9);
+  return{sp,pool:n<=5?EASY:late?HARD:ALL,need:sp?{[n/10%3||3]:20}:Object.fromEntries([1,2,3].slice(0,n<=2?1:n<=6?2:3).map(t=>[t,count])),
+    pre:n<2?0:Math.min(2+Math.floor(n*.5),8),pic:sp?PICS[(n/10-1)%7]:late?PICS[n%7]:'',ice:sp?99:late?Math.min(1+Math.floor((n-12)/4),6):0};
+};
 const $=id=>document.getElementById(id);
 const board=$('board'),tray=$('tray'),fl=$('fl'),ts=$('toast'),over=$('over');
 
@@ -152,21 +161,34 @@ const anyFit=(g,p)=>{for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(fits(g,p,r,c))re
 const put=(g,p,r,c)=>{const n=g.slice();p.cells.forEach(([a,b])=>n[(r+a)*N+c+b]=p.color);return n};
 const ROWS=[...Array(N)].flatMap((_,i)=>[[...Array(N)].map((_,j)=>i*N+j),[...Array(N)].map((_,j)=>j*N+i)]);
 const lines=g=>{const k=new Set();let L=0;for(const l of ROWS)if(l.every(x=>g[x])){L++;l.forEach(x=>k.add(x))}return{L,k}};
+// clearing a line cracks an iced stone into a plain one, which the next clear removes
+const wipe=(g,k)=>k.forEach(x=>g[x]=g[x]===9?8:0);
 // can every piece be placed in some order, counting the lines cleared on the way?
 const solvable=(g,ps)=>ps.length===1?anyFit(g,ps[0]):ps.some((p,i)=>{
   const rest=ps.filter((_,x)=>x!==i);
-  for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(fits(g,p,r,c)){const n=put(g,p,r,c);lines(n).k.forEach(x=>n[x]=0);if(solvable(n,rest))return true}
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(fits(g,p,r,c)){const n=put(g,p,r,c);wipe(n,lines(n).k);if(solvable(n,rest))return true}
   return false;
 });
+// a stage's starting stones: its picture in the middle, or random cells; iced ones always hold a gem
+const layout=d=>{
+  const g=Array(N*N).fill(0),j=g.slice(),T=Object.keys(d.need).map(Number),cs=parse(d.pic),{h,w}=d.pic?dims({cells:cs}):{};
+  let at;
+  do at=d.pic?cs.map(([r,c])=>(r+(N-h>>1))*N+c+(N-w>>1)):[...g.keys()].sort(()=>Math.random()-.5).slice(0,d.pre);
+  while(ROWS.some(l=>l.every(x=>at.includes(x))));
+  at.sort(()=>Math.random()-.5).forEach((x,i)=>{g[x]=i<d.ice?9:8;if(i<d.ice||Math.random()<.45)j[x]=T[rand(T.length)]});
+  return{g,j};
+};
 
 // self-check of the rules engine
 console.assert(SHAPES.map(v=>v.length).join()==='1,2,2,2,2,1,1,2,4,8,4,4,4','shape variants');
 {const g=Array(64).fill(0);for(let j=0;j<8;j++)g[j]=g[j*8]=1;const t=lines(g);console.assert(t.L===2&&t.k.size===15,'row+col clear')}
-console.assert(JSON.stringify([1,13].map(n=>{const s=stage(n);return[s.types,s.count,s.pre]}))==='[[1,4,0],[3,9,8]]','stage table');
+console.assert(JSON.stringify([1,13,20].map(n=>{const s=stage(n);return[s.need,s.pre,s.ice]}))==='[[{"1":4},0,0],[{"1":9,"2":9,"3":9},8,1],[{"2":20},8,99]]','stage table');
+{const g=[9,1,1,1,1,1,1,1,...Array(56).fill(0)];wipe(g,lines(g).k);const once=g[0]===8&&!g[1];g.fill(1,1,8);wipe(g,lines(g).k);console.assert(once&&g.every(v=>!v),'ice takes two clears')}
+console.assert(PICS.every((pic,i)=>layout(stage(i*10+10)).g.filter(v=>v===9).length===parse(pic).length),'pictures');
 // only the diagonal is empty: a 2-long piece fits only after a single cell has cleared a line
 {const g=[...Array(64)].map((_,k)=>+(k%9>0)),p=i=>({cells:SHAPES[i][0],color:1});console.assert(solvable(g,[p(1),p(1),p(0)])&&!solvable(g,[p(1),p(1),p(1)]),'solvable deal')}
 
-let S,best=0,top=0,mute=false,sel=null,cur={r:0,c:0},drag=null,dragEnd=0,arm=0,armK='',pend={1:0,2:0,3:0};
+let S,alt=null,best=0,top=0,mute=false,sel=null,cur={r:0,c:0},drag=null,dragEnd=0,arm=0,armK='',pend={1:0,2:0,3:0};
 
 // sound: synthesized with Web Audio, started from the first tap or key press
 let ac=null;
@@ -178,25 +200,24 @@ const SFX={
   place:()=>{note(-17,0,.12,'triangle',.3);note(-5,0,.05,'sine',.08)},
   clear:n=>[0,4,7,12,16,19].slice(0,2+n).forEach((s,i)=>note(3+s+n,.05+i*.06,.2,'square',.05)),
   gem:n=>{note(15+n,0,.3,'sine',.14);note(22+n,0,.22,'sine',.06)},
+  ice:()=>[31,24,28].forEach((s,i)=>note(s,.04+i*.04,.08,'square',.04)),
   win:()=>[0,4,7,12,7,12,16].forEach((s,i)=>note(3+s,i*.11,i>5?.7:.18,'triangle',.16)),
   lose:()=>[7,4,0,-5].forEach((s,i)=>note(s-2,i*.16,.3,'triangle',.14)),
 };
 const sfx=(k,n=0)=>{if(mute||!ac)return;try{SFX[k](Math.min(n,6))}catch{}};
 const cells=[...Array(N*N)].map((_,k)=>{const d=document.createElement('div');d.className='c';d.dataset.k=k;board.append(d);return d});
 
-// stages only deal pieces that can all be placed, so a loss is never just bad luck; after 15 misses try small pieces
-const deal=()=>{let t;for(let i=0;i<30;i++){const st=S.mode==='st',P=st&&i>14?EASY:undefined;t=[newPiece(P),newPiece(P),newPiece(P)];if(st?solvable(S.g,t):t.some(p=>anyFit(S.g,p)))break}S.tray=t};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({S,best,top,mute}))}catch{}};
+// only deal pieces that can all be placed, so a loss is never just bad luck; after 15 misses try small pieces
+const deal=()=>{let t;for(let i=0;i<30;i++){const P=i>14?EASY:undefined;t=[newPiece(P),newPiece(P),newPiece(P)];if(solvable(S.g,t))break}S.tray=t};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({S,alt,best,top,mute}))}catch{}};
 const toast=t=>{ts.textContent=t;ts.classList.remove('on');void ts.offsetWidth;ts.classList.add('on')};
 const newGame=(mode=S?.mode??'st',st=S?.st??top+1)=>{
   S={mode,st,g:Array(N*N).fill(0),j:Array(N*N).fill(0),tray:[],score:0,combo:0,over:false,win:0,need:{}};pend={1:0,2:0,3:0};
   if(mode==='st'){
-    const d=stage(st);
-    for(let t=1;t<=d.types;t++)S.need[t]=d.count;
-    do{S.g.fill(0);S.j.fill(0);for(let k=0;k<d.pre;){const x=rand(N*N);if(!S.g[x]){S.g[x]=8;if(Math.random()<.45)S.j[x]=1+rand(d.types);k++}}}while(lines(S.g).L);
+    const d=stage(st);S.need=d.need;Object.assign(S,layout(d));
   }
   deal();sel=null;save();render();
-  if(mode==='st')toast(`스테이지 ${st}`);
+  if(mode==='st')toast(`${stage(st).sp?'특별 ':''}스테이지 ${st}${stage(st).ice?'\n얼음은 두 번 지워야 깨져요':''}`);
 };
 const mini=(p,s)=>{const{h,w}=dims(p),at=new Map(p.cells.map(([r,c],ci)=>[r*w+c,ci]));return`<span class="mini" style="${s?`--s:${s};`:''}grid-template-columns:repeat(${w},var(--s))">${[...Array(h*w)].map((_,k)=>{if(!at.has(k))return'<b></b>';const t=p.j?.[at.get(k)];return`<i${t?' class="jw"':''} style="--c:${PAL[p.color-1]}${t?`;--gem:var(--g${t})`:''}"></i>`}).join('')}</span>`};
 
@@ -215,9 +236,9 @@ const drawBoard=(pops=[])=>{
   const pv=preview();
   cells.forEach((el,k)=>{
     let cls='c',col=S.g[k],t=col&&S.j[k];
-    if(col)cls+=' f';
+    if(col)cls+=col===9?' f ice':' f';
     if(pv?.cs.has(k)){cls+=pv.ok?' g':' gx';if(pv.ok){col=pv.col;t=pv.cs.get(k)}}
-    if(pv?.clear.has(k)){cls+=' hl';col=pv.col}
+    if(pv?.clear.has(k)){cls+=' hl';if(S.g[k]!==9)col=pv.col}
     if(t)cls+=' jw';
     el.className=cls;el.style.setProperty('--c',col?PAL[col-1]:'');el.style.setProperty('--gem',t?`var(--g${t})`:'');
   });
@@ -246,7 +267,7 @@ const render=(pops,bumped=[])=>{
   const st=S.mode==='st',w=S.win===1,rem=Object.values(S.need).reduce((a,b)=>a+Math.max(b,0),0);
   for(const b of $('mode').children)b.setAttribute('aria-pressed',b.dataset.m===S.mode);
   $('strow').hidden=!st;$('frow').hidden=st;
-  $('stnum').textContent=S.st;
+  $('stnum').textContent=S.st;$('stn').firstChild.textContent=stage(S.st).sp?'특별':'스테이지';
   $('prev').disabled=S.st<=1;$('nxt').disabled=S.st>top;
   drawMis(bumped);
   $('snd').setAttribute('aria-pressed',!mute);
@@ -261,14 +282,14 @@ const render=(pops,bumped=[])=>{
 const place=(i,r,c)=>{
   const p=S.tray[i];
   S.g=put(S.g,p,r,c);p.cells.forEach(([a,b],ci)=>S.j[(r+a)*N+c+b]=p.j?.[ci]||0);S.tray[i]=null;sel=null;
-  const{L,k}=lines(S.g),flights=[];
-  k.forEach(x=>{const t=S.j[x];if(t&&S.need[t]>0){S.need[t]--;pend[t]++;flights.push([x,t])}});
-  const got=flights.length,pops=[...k].map(x=>[x,S.g[x],flights.some(f=>f[0]===x)?0:S.j[x]]);
-  k.forEach(x=>S.g[x]=S.j[x]=0);
+  const{L,k}=lines(S.g),out=[...k].filter(x=>S.g[x]!==9),ice=k.size-out.length,flights=[];
+  out.forEach(x=>{const t=S.j[x];if(t&&S.need[t]>0){S.need[t]--;pend[t]++;flights.push([x,t])}});
+  const got=flights.length,pops=out.map(x=>[x,S.g[x],flights.some(f=>f[0]===x)?0:S.j[x]]);
+  out.forEach(x=>S.j[x]=0);wipe(S.g,k);
   let gain=p.cells.length,msg='';
   if(L){
     S.combo++;const pts=5*L*(L+1)*S.combo;gain+=pts;
-    msg=S.mode==='st'?`${L}줄`+(got?` · 보석 +${got}`:''):`${L}줄 +${pts}`;
+    msg=S.mode==='st'?`${L}줄`+(got?` · 보석 +${got}`:ice?' · 얼음 깨짐':''):`${L}줄 +${pts}`;
     if(S.combo>1)msg+=` · 콤보 ${S.combo}`;
     if(S.g.every(v=>!v)){gain+=300;msg+=S.mode==='st'?' · 싹쓸이':' · 싹쓸이 +300'}
   }else S.combo=0;
@@ -280,7 +301,7 @@ const place=(i,r,c)=>{
   save();render(pops);
   const ms=fly(flights);
   over.style.animationDelay=ms?(ms+150)/1000+'s':'';
-  sfx('place');if(L)sfx('clear',L-1+S.combo-1);
+  sfx('place');if(L)sfx('clear',L-1+S.combo-1);if(ice)sfx('ice');
   if(msg)toast(msg);
   if(S.win===1)setTimeout(()=>sfx('win'),ms+100);else if(S.over)setTimeout(()=>sfx('lose'),450);
   if(!over.hidden)setTimeout(()=>over.querySelector('button:not([hidden])').focus(),ms+450);
@@ -336,7 +357,9 @@ board.addEventListener('keydown',e=>{
 // a game in progress needs a second tap within 3s before it is thrown away
 const ask=(key,msg,go)=>{if(S.score&&over.hidden&&(armK!==key||Date.now()-arm>3000)){arm=Date.now();armK=key;toast(msg);return}arm=0;go()};
 $('re').addEventListener('click',()=>ask('re','한 번 더 누르면 처음부터',()=>newGame()));
-$('mode').addEventListener('click',e=>{const m=e.target.closest('button')?.dataset.m;if(!m||m===S.mode&&over.hidden)return;ask(m,`한 번 더 누르면 ${m==='st'?'스테이지':'무한 모드'}로 이동`,()=>newGame(m,top+1))});
+$('mode').addEventListener('click',e=>{const m=e.target.closest('button')?.dataset.m;if(!m||m===S.mode&&over.hidden)return;
+  if(m!==S.mode){[S,alt]=[alt,S];if(S){sel=null;pend={1:0,2:0,3:0};over.style.animationDelay='';save();render();return}} // each mode keeps its own game
+  newGame(m,top+1)});
 $('prev').addEventListener('click',()=>ask('prev',`한 번 더 누르면 스테이지 ${S.st-1}`,()=>newGame('st',S.st-1)));
 $('nxt').addEventListener('click',()=>ask('nxt',`한 번 더 누르면 스테이지 ${S.st+1}`,()=>newGame('st',S.st+1)));
 $('again').addEventListener('click',()=>newGame());
@@ -357,14 +380,14 @@ const icon=()=>{const c=document.createElement('canvas');c.width=c.height=256;co
 $('next').addEventListener('click',()=>newGame('st',S.st+1));
 
 const start=data=>{
-  try{const d=JSON.parse(localStorage.getItem(KEY));best=d?.best??Math.max(0,...(d?.bests||[]));top=d?.top|0;mute=!!d?.mute;if(d?.S?.g?.length===N*N)S=d.S}catch{}
-  if(data?.S?.g?.length===N*N)S=data.S;
+  try{const d=JSON.parse(localStorage.getItem(KEY));best=d?.best??Math.max(0,...(d?.bests||[]));top=d?.top|0;mute=!!d?.mute;if(d?.S?.g?.length===N*N)S=d.S;if(d?.alt?.g?.length===N*N)alt=d.alt}catch{}
+  if(data?.S?.g?.length===N*N){S=data.S;alt=data.alt??null}
   if(S&&!S.mode)Object.assign(S,{mode:'free',st:1,j:Array(N*N).fill(0),need:{},win:0}); // games saved before stages carry on as endless mode
   S?render():newGame('st',top+1);
 };
 // home-screen app: cache the game for offline play (refused inside Claude's viewer, which is fine)
 if('serviceWorker' in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{});
-window.claude?.hot?.snapshot(()=>({S}));
+window.claude?.hot?.snapshot(()=>({S,alt}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
